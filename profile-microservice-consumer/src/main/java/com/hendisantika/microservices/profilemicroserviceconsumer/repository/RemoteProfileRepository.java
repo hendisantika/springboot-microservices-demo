@@ -7,6 +7,7 @@ import org.springframework.web.client.RestTemplate;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Created by IntelliJ IDEA.
@@ -34,7 +35,7 @@ public class RemoteProfileRepository implements ProfileRepository {
     @Override
     public List<Profile> getAllProfiles() {
         Profile[] profiles = restTemplate.getForObject(serviceUrl + "/profiles", Profile[].class);
-        return Arrays.asList(profiles);
+        return Arrays.asList(Objects.requireNonNull(profiles));
     }
 
     @Override
