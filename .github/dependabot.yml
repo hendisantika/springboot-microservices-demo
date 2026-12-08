@@ -19,18 +19,27 @@ updates:
       - java
     commit-message:
       prefix: "chore(deps)"
-      include: scope
     groups:
+      # Same dependency bumped across all services lands in a single PR
+      maven-wrapper:
+        group-by: dependency-name
+        patterns:
+          - "org.apache.maven:apache-maven"
+          - "org.apache.maven.wrapper:*"
       spring-boot:
+        group-by: dependency-name
         patterns:
           - "org.springframework.boot:*"
       spring-cloud:
+        group-by: dependency-name
         patterns:
           - "org.springframework.cloud:*"
       maven-plugins:
+        group-by: dependency-name
         patterns:
           - "org.apache.maven.plugins:*"
       jakarta:
+        group-by: dependency-name
         patterns:
           - "jakarta.*"
           - "org.glassfish.web:*"
