@@ -12,7 +12,7 @@ import org.springframework.web.client.RestTemplate;
 @SpringBootApplication
 @EnableDiscoveryClient
 public class ProfileMicroserviceConsumerApplication {
-    public static final String PROFILES_SERVICE_URL = "http://PROFILES-MICROSERVICE-PRODUCER";
+    public static final String PROFILES_SERVICE_URL = "http://profiles-microservice-producer";
 
     public static void main(String[] args) {
         SpringApplication.run(ProfileMicroserviceConsumerApplication.class, args);
@@ -25,8 +25,8 @@ public class ProfileMicroserviceConsumerApplication {
     }
 
     @Bean
-    public ProfileRepository profileRepository() {
-        return new RemoteProfileRepository(PROFILES_SERVICE_URL);
+    public ProfileRepository profileRepository(RestTemplate restTemplate) {
+        return new RemoteProfileRepository(restTemplate, PROFILES_SERVICE_URL);
     }
 
 }

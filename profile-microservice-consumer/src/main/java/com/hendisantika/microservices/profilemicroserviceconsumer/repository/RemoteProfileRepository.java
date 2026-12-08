@@ -1,8 +1,6 @@
 package com.hendisantika.microservices.profilemicroserviceconsumer.repository;
 
 import com.hendisantika.microservices.profilemicroserviceconsumer.model.Profile;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.Arrays;
@@ -18,16 +16,14 @@ import java.util.Objects;
  * Date: 2019-07-28
  * Time: 15:36
  */
-@Repository
 public class RemoteProfileRepository implements ProfileRepository {
 
-    @Autowired
-    protected RestTemplate restTemplate;
+    private final RestTemplate restTemplate;
 
-    @Autowired
-    protected String serviceUrl;
+    private final String serviceUrl;
 
-    public RemoteProfileRepository(String serviceUrl) {
+    public RemoteProfileRepository(RestTemplate restTemplate, String serviceUrl) {
+        this.restTemplate = restTemplate;
         this.serviceUrl = serviceUrl.startsWith("http") ? serviceUrl
                 : "http://" + serviceUrl;
     }
